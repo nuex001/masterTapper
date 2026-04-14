@@ -1,0 +1,169 @@
+/* Local Fonts */
+@font-face {
+  font-family: "Oldschool Grotesk";
+  src: url("./assets/fonts/Oldschool Grotesk Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Oldschool Grotesk";
+  src: url("./assets/fonts/Oldschool Grotesk Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Oldschool Grotesk";
+  src: url("./assets/fonts/Oldschool Grotesk Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Oldschool Grotesk";
+  src: url("./assets/fonts/Oldschool Grotesk Heavy.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  text-decoration: none;
+}
+:root {
+  --bg: #222;
+  --text: #000;
+  --primary: #fff;
+}
+
+body {
+  font-family: "Oldschool Grotesk";
+  font-size: 10px;
+}
+
+.container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg);
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.container .child {
+  width: 450px;
+  height: 600px;
+  background-color: var(--text);
+  border-radius: 7px;
+}
+.container .child .connect_child {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.container .child .btns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  padding: 1em 2em;
+  gap: 1em;
+}
+.container .child .btn {
+  font-family: "Oldschool Grotesk";
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  color: var(--bg);
+  background-color: var(--primary);
+  transition: transform 0.5s ease-in-out;
+}
+.container .child .btn:hover {
+  transform: scale(1.1);
+}
+
+.container .child .tapCont {
+  width: 100%;
+  height: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3em 1em;
+  padding-bottom: 4em;
+}
+.container .child .tapCont .no_cont {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5em;
+}
+.container .child .tapCont .no_cont img {
+  object-fit: contain;
+  width: 40px;
+  height: 40px;
+  display: block;
+}
+.container .child .tapCont .no_cont span {
+  font-size: 5em;
+  font-weight: 500;
+  color: var(--primary);
+}
+.container .child .tapCont h4 {
+  font-size: 1.5em;
+  font-weight: 500;
+  color: var(--primary);
+}
+
+.container .child .tapCont img.tapImg {
+  object-fit: contain;
+  width: 80%;
+  max-height: 400px;
+  cursor: pointer;
+  margin-top: 2em;
+  /* border: 2px solid var(--primary); */
+}
+
+.container .child .tapCont h3 {
+  font-size: 3em;
+  font-weight: 500;
+  color: var(--primary);
+  margin-top: auto;
+}
+
+@keyframes tapPop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.container .child .tapCont img.tapImg.tap-animate {
+  animation: tapPop 0.3s ease-in-out;
+}
+
+@media (max-width:760px) {
+  .container .child {
+  width: 100%;
+  height: 100vh;
+}
+}
