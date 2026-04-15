@@ -3,18 +3,26 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App.jsx";
 
-import { WagmiProvider } from "wagmi";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { config } from "./config/wagmi.js";
+import "@rainbow-me/rainbowkit/styles.css";
 
+import { WagmiProvider } from "wagmi";
+import { mainnet, polygon, optimism, arbitrum, base } from "wagmi/chains";
+import { QueryClientProvider, QueryClient } from "@tanstack/react-query";
+import { getDefaultConfig, RainbowKitProvider } from "@rainbow-me/rainbowkit";
+const config = getDefaultConfig({
+  appName: "BASE MINI APP",
+  projectId: import.meta.env.VITE_PROJECTID,
+  chains: [mainnet, polygon, optimism, arbitrum, base],
+  // ssr: true, // If your dApp uses server side rendering (SSR)
+});
 const queryClient = new QueryClient();
 
 createRoot(document.getElementById("root")).render(
   <WagmiProvider config={config}>
     <QueryClientProvider client={queryClient}>
-      <StrictMode>
+      <RainbowKitProvider>
         <App />
-      </StrictMode>
+      </RainbowKitProvider>
     </QueryClientProvider>
   </WagmiProvider>,
 );

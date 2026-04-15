@@ -1,14 +1,29 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import reactLogo from "./assets/react.svg";
-import { useAccount, useConnect, useDisconnect } from "wagmi";
 import hero from "./assets/chef.png";
+import { ConnectButton } from "@rainbow-me/rainbowkit";
+import { useWalletClient } from "wagmi";
+
 function App() {
-  const { address, isConnected, isConnecting, isReconnecting } = useAccount();
   const [count, setCount] = useState(0);
   const [energy, setEnergy] = useState(250);
+  const [Reg, setReg] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
-  const { connect, connectors } = useConnect();
-  const { disconnect } = useDisconnect();
+  const { data: walletClient } = useWalletClient();
+
+  useEffect(() => {
+    
+    if (walletClient) {
+      const walletAddress = localStorage.getItem("walletAddress");
+    
+      if (
+        walletAddress?.toLowerCase() !==
+        walletClient.account.address.toLowerCase()
+      ) {
+        setReg(true);
+      }
+    }
+  }, [walletClient]);
 
   const handleTapImage = () => {
     if (energy > 0) {
@@ -23,22 +38,7 @@ function App() {
     <div className="container">
       <div className="child">
         <div className="connect_child">
-          {isReconnecting ? (
-            <div>Reconnecting...</div>
-          ) : !isConnected ? (
-            <div className="btns">
-              {connectors.map((connector) => (
-                <button
-                  key={connector.uid}
-                  onClick={() => connect({ connector })}
-                  disabled={isConnecting}
-                  className="btn"
-                >
-                  Connect {connector.name}
-                </button>
-              ))}
-            </div>
-          ) : (
+          {Reg ? (
             <div className="tapCont">
               <div className="no_cont">
                 <img src={hero} alt="Hero" /> <span>{count}</span>
@@ -53,7 +53,10 @@ function App() {
               <h3>
                 <span>{energy}</span>/<span>250</span>
               </h3>
+            <ConnectButton />
             </div>
+          ) : (
+            <ConnectButton />
           )}
         </div>
       </div>
